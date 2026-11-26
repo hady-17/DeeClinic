@@ -5,11 +5,11 @@ import {
   type ImportRowResult,
 } from '@deeclinic/shared';
 import { Router } from 'express';
-import { writeAuditBatch } from '../lib/audit.js';
-import { rateLimit } from '../lib/rate-limit.js';
-import { requireAuth, requirePermission } from '../middleware/auth.js';
-import { findExistingPhones, insertClientsBulk } from '../repositories/clients.js';
-import { analyzeCsv, countRows, type Analysis } from '../services/client-import.js';
+import { writeAuditBatch } from '../lib/audit';
+import { rateLimit } from '../lib/rate-limit';
+import { requireAuth, requirePermission } from '../middleware/auth';
+import { findExistingPhones, insertClientsBulk } from '../repositories/clients';
+import { analyzeCsv, countRows, type Analysis } from '../services/client-import';
 
 export const clientImportRouter = Router();
 

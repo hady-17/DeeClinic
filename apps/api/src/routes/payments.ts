@@ -1,14 +1,14 @@
 import { paymentCreateSchema, paymentListQuerySchema, paymentVoidSchema } from '@deeclinic/shared';
 import { Router } from 'express';
 import { z } from 'zod';
-import { writeAudit, writeAuditQuietly } from '../lib/audit.js';
-import { AppError } from '../lib/errors.js';
-import { withIdempotency } from '../lib/idempotency.js';
-import { prepareAmount } from '../lib/money.js';
-import { assertPasscode } from '../lib/passcode.js';
-import { requireAuth, requirePermission } from '../middleware/auth.js';
-import { getCurrentRate } from '../repositories/exchange-rates.js';
-import { getPayment, listPayments, recordPayment, voidPayment } from '../repositories/payments.js';
+import { writeAudit, writeAuditQuietly } from '../lib/audit';
+import { AppError } from '../lib/errors';
+import { withIdempotency } from '../lib/idempotency';
+import { prepareAmount } from '../lib/money';
+import { assertPasscode } from '../lib/passcode';
+import { requireAuth, requirePermission } from '../middleware/auth';
+import { getCurrentRate } from '../repositories/exchange-rates';
+import { getPayment, listPayments, recordPayment, voidPayment } from '../repositories/payments';
 
 export const paymentsRouter = Router();
 

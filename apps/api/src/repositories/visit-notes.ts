@@ -1,5 +1,5 @@
 import type { VisitNote, VisitNoteUpdate } from '@deeclinic/shared';
-import { getSupabase } from '../lib/supabase.js';
+import { getSupabase } from '../lib/supabase';
 
 export const NOTE_COLUMNS =
   'id, client_id, appointment_id, body, products_used, created_at, updated_at';

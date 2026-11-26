@@ -1,8 +1,8 @@
 import { createHash } from 'node:crypto';
 import type { Request, RequestHandler } from 'express';
-import { AppError } from './errors.js';
-import { logger } from './logger.js';
-import { getSupabase } from './supabase.js';
+import { AppError } from './errors';
+import { logger } from './logger';
+import { getSupabase } from './supabase';
 
 export interface RateLimitStore {
   /** Counts one hit in the current fixed window and returns the total so far. */

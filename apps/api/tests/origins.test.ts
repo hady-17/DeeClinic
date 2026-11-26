@@ -1,7 +1,7 @@
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
-import { createApp } from '../src/app.js';
-import { parseOrigins, primaryOrigin } from '../src/config/origins.js';
+import { createApp } from '../src/app';
+import { parseOrigins, primaryOrigin } from '../src/config/origins';
 
 const allowed = (list: (string | RegExp)[], origin: string) =>
   list.some((o) => (typeof o === 'string' ? o === origin : o.test(origin)));

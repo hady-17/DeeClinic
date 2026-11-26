@@ -1,6 +1,6 @@
-import { createApp } from './app.js';
-import { getEnv } from './config/env.js';
-import { logger } from './lib/logger.js';
+import { createApp } from './app';
+import { getEnv } from './config/env';
+import { logger } from './lib/logger';
 
 const env = getEnv();
 createApp().listen(env.PORT, () => {

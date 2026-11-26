@@ -1,18 +1,18 @@
 import { Router } from 'express';
-import { appointmentsRouter } from './appointments.js';
-import { authRouter } from './auth.js';
-import { clientImportRouter } from './client-import.js';
-import { clientPackagesRouter } from './client-packages.js';
-import { clientsRouter } from './clients.js';
-import { clinicSettingsRouter } from './clinic-settings.js';
-import { exchangeRatesRouter } from './exchange-rates.js';
-import { healthRouter } from './health.js';
-import { meRouter } from './me.js';
-import { packageTemplatesRouter } from './package-templates.js';
-import { paymentsRouter } from './payments.js';
-import { servicesRouter } from './services.js';
-import { usersRouter } from './users.js';
-import { visitNotesRouter } from './visit-notes.js';
+import { appointmentsRouter } from './appointments';
+import { authRouter } from './auth';
+import { clientImportRouter } from './client-import';
+import { clientPackagesRouter } from './client-packages';
+import { clientsRouter } from './clients';
+import { clinicSettingsRouter } from './clinic-settings';
+import { exchangeRatesRouter } from './exchange-rates';
+import { healthRouter } from './health';
+import { meRouter } from './me';
+import { packageTemplatesRouter } from './package-templates';
+import { paymentsRouter } from './payments';
+import { servicesRouter } from './services';
+import { usersRouter } from './users';
+import { visitNotesRouter } from './visit-notes';
 
 export const apiRouter = Router();
 

@@ -1,8 +1,8 @@
 import { clinicSettingsInputSchema } from '@deeclinic/shared';
 import { Router } from 'express';
-import { writeAudit } from '../lib/audit.js';
-import { requireAuth, requirePermission } from '../middleware/auth.js';
-import { getClinicSettings, saveClinicSettings } from '../repositories/clinic-settings.js';
+import { writeAudit } from '../lib/audit';
+import { requireAuth, requirePermission } from '../middleware/auth';
+import { getClinicSettings, saveClinicSettings } from '../repositories/clinic-settings';
 
 export const clinicSettingsRouter = Router();
 

@@ -56,69 +56,65 @@ Runs for the same branch cancel each other, so only the newest push is checked.
 
 ## 4a. Deploying to Vercel for the first time
 
-There are two Vercel projects from the one repository: the API and the web app. **Create the API first**, because the web app needs its address.
+The whole clinic is **one Vercel project**: the web app, which also serves the API at `/api/v1`. One project, one address, one set of variables, and no cross-site (CORS) setup.
 
-### How the API is built
+### How it fits together
 
-The API is an Express app. `npm run build:vercel` (run by Vercel through `apps/api/vercel.json`) bundles it, together with the shared code, into one JavaScript file and writes it in Vercel's Build Output format under `apps/api/.vercel/output`. Building it ourselves means the result does not depend on how Vercel treats the workspace's TypeScript packages, and it is the same file locally, in CI and on Vercel. CI builds it and checks that it starts and answers on every pull request (`npm run smoke:vercel -w @deeclinic/api`).
+The API is still its own package (`apps/api`), tested on its own, and still runs as a separate server in local development (`npm run dev:api`). In production, one catch-all route in the web app, [apps/web/src/pages/api/v1/[...path].ts](../apps/web/src/pages/api/v1/%5B...path%5D.ts), hands every `/api/v1/...` request to the same Express app. CI builds the app and checks that it serves the API (`npm run smoke -w @deeclinic/web`) on every pull request.
 
-### Step 1: the API project
+### Step 1: create the project
 
 1. Vercel dashboard > **Add New > Project**, and import `hady-17/DeeClinic`.
-2. **Root Directory:** `apps/api`. Tick **Include source files outside of the Root Directory** (needed for `packages/shared`).
-3. **Framework Preset:** Other. Leave the build and output settings alone. `vercel.json` sets the build command.
-4. **Environment variables** (see the table below), then **Deploy**.
-5. Open `https://<api-project>.vercel.app/api/v1/health`. It should answer `{"status":"ok", ...}`.
-
-| Variable | Value |
-|---|---|
-| `SUPABASE_URL` | The project URL |
-| `SUPABASE_SECRET_KEY` | The secret key. **Server only** |
-| `SUPABASE_PUBLISHABLE_KEY` | The publishable key |
-| `CRON_SECRET` | A random string of 16 or more characters |
-| `PASSCODE_PEPPER` | A random string of 32 or more characters (`openssl rand -hex 32`). A different one per environment, kept in the password manager. Changing it invalidates every passcode |
-| `WEB_ORIGIN` | The web address, once you have it (step 2). Several can be listed, separated by commas. A `*` matches part of a name, so `https://deeclinic-*.vercel.app` covers preview deployments |
-
-### Step 2: the web project
-
-1. **Add New > Project**, import the same repository again.
-2. **Root Directory:** `apps/web`. Tick **Include source files outside of the Root Directory**. Framework Preset: Next.js (detected).
-3. **Environment variables:**
+2. **Root Directory:** `apps/web`. Tick **Include source files outside of the Root Directory** (the app uses `apps/api` and `packages/shared`).
+3. **Framework Preset:** Next.js (detected). Leave the build settings alone.
+4. **Environment variables:**
 
 | Variable | Value |
 |---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | The project URL |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | The publishable key |
-| `NEXT_PUBLIC_API_URL` | The API address from step 1, with no trailing slash: `https://<api-project>.vercel.app` |
+| `SUPABASE_URL` | The project URL (again, for the server) |
+| `SUPABASE_SECRET_KEY` | The secret key. **Server only** |
+| `SUPABASE_PUBLISHABLE_KEY` | The publishable key |
+| `CRON_SECRET` | A random string of 16 or more characters |
+| `PASSCODE_PEPPER` | A random string of 32 or more characters. A different one per environment, kept in the password manager. Changing it invalidates every passcode |
+| `WEB_ORIGIN` | The site's address, for example `https://deeclinic.vercel.app`. Used in password-reset and invite emails |
 
-4. **Deploy.** The variables are read when the app is built, so after changing one, redeploy.
+Do **not** set `NEXT_PUBLIC_API_URL`. Left out, the app calls its own address.
 
-### Step 3: join them up
+Make a random string with:
 
-1. In the **API** project, set `WEB_ORIGIN` to the web address (`https://<web-project>.vercel.app`, plus the preview pattern if you want previews to work) and **redeploy** it.
-2. In **Supabase > Authentication > URL Configuration**, set the **Site URL** to the web address and add `https://<web-project>.vercel.app/reset-password` to the redirect URLs.
+```
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+5. **Deploy.**
+
+### Step 2: point the emails at it
+
+1. Once you know the address, make sure `WEB_ORIGIN` matches it and **redeploy** (variables are read at build time).
+2. **Supabase > Authentication > URL Configuration:** set the **Site URL** to the address and add `https://<your-address>/reset-password` to the redirect URLs.
 3. Switch off public sign-ups, and set up custom SMTP, as in the README.
-4. Make sure the database has all migrations (section 3) and that the first owner exists (README, "The first owner").
+4. Make sure the database has every migration (section 3) and that the first owner exists (README, "The first owner").
 
-### Step 4: check it
+### Step 3: check it
 
-1. Open the web address and sign in.
-2. Set your passcode under *My passcode*.
-3. Book an appointment, then open it. If anything shows "Could not load", open the browser's network tab: a red request to the API address with a CORS error means `WEB_ORIGIN` does not match the web address exactly (including `https://`).
+1. `https://<your-address>/api/v1/health` answers `{"status":"ok", ...}`.
+2. Sign in, set your passcode under *My passcode*, book an appointment and open it.
+3. If a page says "Could not load", open the browser's network tab and look at the red request to `/api/v1/...`. A 500 usually means a server variable is missing or misspelled. The Vercel project's **Logs** show the exact message.
 
-### Variables for any environment
+### Variables, in short
 
-Set variables separately for Production and Preview. Never put the Supabase secret key in the `web` project or in any `NEXT_PUBLIC_*` variable. Everything beginning with `NEXT_PUBLIC_` is visible to anyone who opens the site.
+Set them separately for Production and Preview. Everything beginning with `NEXT_PUBLIC_` is visible to anyone who opens the site, so the secret key and the pepper must never have that prefix.
 
-### Deploying from the command line instead
+### From the command line instead
 
 ```
 npx vercel login
-cd apps/api && npx vercel link && npx vercel --prod
-cd ../web && npx vercel link && npx vercel --prod
+cd apps/web && npx vercel link && npx vercel --prod
 ```
 
-The dashboard route above is easier the first time. After that, every push to `main` deploys by itself.
+After the first deployment, every push to `main` deploys by itself.
 
 ## 5. Rolling back
 

@@ -3,7 +3,7 @@ import type {
   PackageTemplateInput,
   PackageTemplateUpdate,
 } from '@deeclinic/shared';
-import { getSupabase } from '../lib/supabase.js';
+import { getSupabase } from '../lib/supabase';
 
 const COLUMNS =
   'id, name, service_id, session_count, price_usd, validity_days, is_active, created_at, services(name)';

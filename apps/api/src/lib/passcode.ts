@@ -1,8 +1,8 @@
 import { createHmac, randomBytes, scrypt, timingSafeEqual, type ScryptOptions } from 'node:crypto';
-import { getEnv } from '../config/env.js';
-import { AppError } from './errors.js';
-import { checkLimit, defaultStore, keyOf } from './rate-limit.js';
-import { getPasscode } from '../repositories/passcodes.js';
+import { getEnv } from '../config/env';
+import { AppError } from './errors';
+import { checkLimit, defaultStore, keyOf } from './rate-limit';
+import { getPasscode } from '../repositories/passcodes';
 
 const scryptAsync = (secret: Buffer, salt: Buffer, keylen: number, opts: ScryptOptions) =>
   new Promise<Buffer>((resolve, reject) =>

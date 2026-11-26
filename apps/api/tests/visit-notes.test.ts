@@ -1,7 +1,7 @@
 import { visitNoteCreateSchema, visitNoteUpdateSchema } from '@deeclinic/shared';
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
-import { createApp } from '../src/app.js';
+import { createApp } from '../src/app';
 
 const ID = '9b2f6c1e-1c1c-4c1c-8c1c-1c1c1c1c1c1c';
 

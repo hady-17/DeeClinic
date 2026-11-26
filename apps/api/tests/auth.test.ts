@@ -12,12 +12,12 @@ import {
 import express from 'express';
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
-import { createApp } from '../src/app.js';
-import { AppError } from '../src/lib/errors.js';
-import { isPasswordOnlySession, sessionMethods } from '../src/lib/jwt.js';
-import { MemoryStore, checkLimit, rateLimit } from '../src/lib/rate-limit.js';
-import { errorHandler } from '../src/middleware/error-handler.js';
-import { requirePermission } from '../src/middleware/auth.js';
+import { createApp } from '../src/app';
+import { AppError } from '../src/lib/errors';
+import { isPasswordOnlySession, sessionMethods } from '../src/lib/jwt';
+import { MemoryStore, checkLimit, rateLimit } from '../src/lib/rate-limit';
+import { errorHandler } from '../src/middleware/error-handler';
+import { requirePermission } from '../src/middleware/auth';
 
 describe('permission matrix', () => {
   it('lets the owner do everything', () => {

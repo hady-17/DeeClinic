@@ -166,9 +166,9 @@ Routes never check roles. They ask for a named permission, and one table in [pac
 
 ## Deployment
 
-Vercel deploys both apps from this repository: the web app (Next.js) and the API, which `npm run build:vercel` bundles into Vercel's Build Output format. A push to `main` goes to production, and each pull request gets a preview. GitHub Actions runs the checks and the database migrations.
+Vercel deploys the clinic as **one project**: the web app, which also serves the API at `/api/v1` (one address, one set of variables, no CORS). In local development the API still runs as its own server. A push to `main` goes to production, and each pull request gets a preview. GitHub Actions runs the checks and the database migrations.
 
-**First deployment:** follow [section 4a of docs/05-ci-cd.md](docs/05-ci-cd.md#4a-deploying-to-vercel-for-the-first-time). In short: create the API project first (root `apps/api`), then the web project (root `apps/web`) pointing at it, then set `WEB_ORIGIN` on the API and the redirect URL in Supabase.
+**First deployment:** follow [section 4a of docs/05-ci-cd.md](docs/05-ci-cd.md#4a-deploying-to-vercel-for-the-first-time). In short: one Vercel project with root `apps/web`, the Supabase and server variables in it, then the redirect URL in Supabase.
 
 ## Troubleshooting
 
@@ -179,7 +179,7 @@ Vercel deploys both apps from this repository: the web app (Next.js) and the API
 | Web app says the URL and key are required | `apps/web/.env.local` is missing. Restart `npm run dev:web` after creating it |
 | Reset and invite emails never arrive | Custom SMTP is not set up in Supabase |
 | Reset link says it has expired | The redirect URL is not allowed in Supabase, or the link was already used |
-| Deployed site says "Could not load" and the browser reports a CORS error | `WEB_ORIGIN` on the API does not exactly match the web address, or the API was not redeployed after changing it |
+| Deployed site says "Could not load" | A server variable (such as `SUPABASE_SECRET_KEY`) is missing in the Vercel project. Its Logs show the exact message. Redeploy after fixing |
 | "Set the exchange rate before taking a payment in LBP" | No rate has been entered yet. Add one under *Exchange rate* |
 
 ## Documentation

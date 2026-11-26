@@ -7,15 +7,15 @@ import {
   type Session,
 } from '@deeclinic/shared';
 import { Router } from 'express';
-import { getEnv } from '../config/env.js';
-import { primaryOrigin } from '../config/origins.js';
-import { writeAudit } from '../lib/audit.js';
-import { AppError } from '../lib/errors.js';
-import { isPasswordOnlySession } from '../lib/jwt.js';
-import { logger } from '../lib/logger.js';
-import { checkLimit, defaultStore, keyOf, rateLimit } from '../lib/rate-limit.js';
-import { createAuthClient, getSupabase } from '../lib/supabase.js';
-import { bearerToken } from '../middleware/auth.js';
+import { getEnv } from '../config/env';
+import { primaryOrigin } from '../config/origins';
+import { writeAudit } from '../lib/audit';
+import { AppError } from '../lib/errors';
+import { isPasswordOnlySession } from '../lib/jwt';
+import { logger } from '../lib/logger';
+import { checkLimit, defaultStore, keyOf, rateLimit } from '../lib/rate-limit';
+import { createAuthClient, getSupabase } from '../lib/supabase';
+import { bearerToken } from '../middleware/auth';
 
 export const authRouter = Router();
 

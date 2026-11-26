@@ -48,7 +48,7 @@ const NAV: { heading: string; items: NavItem[] }[] = [
 ];
 
 function NavList({ me, onNavigate }: { me: Me | null; onNavigate?: () => void }) {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? '';
   if (!me) {
     return (
       <div className="space-y-2 px-3" aria-busy="true" aria-label="Loading menu">
@@ -137,7 +137,7 @@ function AccountBlock({ me, onNavigate }: { me: Me | null; onNavigate?: () => vo
 
 function Frame({ children }: { children: React.ReactNode }) {
   const { openBooking } = useBooking();
-  const pathname = usePathname();
+  const pathname = usePathname() ?? '';
   const [me, setMe] = useState<Me | null>(null);
   // The phone menu is open only on the page it was opened from, so choosing a page closes it
   const [drawerFor, setDrawerFor] = useState<string | null>(null);

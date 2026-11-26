@@ -5,7 +5,7 @@ import {
 } from '@deeclinic/shared';
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
-import { createApp } from '../src/app.js';
+import { createApp } from '../src/app';
 
 const ID = '9b2f6c1e-1c1c-4c1c-8c1c-1c1c1c1c1c1c';
 const valid = { clientId: ID, serviceId: ID, startAt: '2026-11-14T10:00:00+02:00', notes: '' };

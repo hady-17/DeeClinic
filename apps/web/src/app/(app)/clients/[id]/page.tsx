@@ -16,7 +16,8 @@ import { hasPermission, useMe } from '@/lib/hooks';
 type Tab = 'visits' | 'money' | 'profile';
 
 export default function ClientPage() {
-  const { id } = useParams<{ id: string }>();
+  // Never null here: this page always has an id in its address
+  const id = useParams<{ id: string }>()?.id ?? '';
   const me = useMe();
   const toast = useToast();
   const { openBooking } = useBooking();

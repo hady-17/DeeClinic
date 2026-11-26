@@ -320,6 +320,12 @@ Each decision is recorded in condensed ADR form.
 - **Alternatives:** browser calls Supabase Auth directly (the original design); rely only on Supabase's own rate limits.
 - **Consequences:** the API can lock an account after repeated failures, log every attempt, refuse deactivated accounts before a session exists, and enforce its own password rules. The API briefly handles the password over HTTPS and never stores or logs it. The browser still holds the Supabase session and refreshes it with Supabase directly.
 
+### ADR-009: The web app hosts the API in production
+
+- **Decision:** production runs as one Vercel project. A catch-all route in the web app (`/api/v1/*`) hands requests to the Express app from `apps/api`. Local development still runs the API as its own server.
+- **Alternatives:** two Vercel projects (the API on its own address, with CORS); two projects behind one address using a rewrite.
+- **Consequences:** one project, one address and one set of variables, and no CORS settings to get wrong. The web app and the API are always deployed together, so a screen-only change also redeploys the API, and the server bundle is larger. The API's code, tests and boundaries are unchanged (ADR-001 still holds for the code), and it can be split out again later by giving `apps/api` its own project. The API's internal imports have no `.js` extension, because the web app's bundler compiles them.
+
 ## 14. Open technical questions
 
 - Confirm which Vercel and Supabase plans are needed for the cron frequency, function time limits, and backup retention.

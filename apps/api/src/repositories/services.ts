@@ -1,5 +1,5 @@
 import type { Service, ServiceInput, ServiceUpdate } from '@deeclinic/shared';
-import { getSupabase } from '../lib/supabase.js';
+import { getSupabase } from '../lib/supabase';
 
 const COLUMNS =
   'id, name, category, duration_minutes, price_usd, follow_up_interval_days, is_active, created_at, updated_at';

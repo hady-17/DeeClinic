@@ -7,8 +7,8 @@ import {
 } from '@deeclinic/shared';
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
-import { createApp } from '../src/app.js';
-import { checkPasscodeHash, hashPasscode } from '../src/lib/passcode.js';
+import { createApp } from '../src/app';
+import { checkPasscodeHash, hashPasscode } from '../src/lib/passcode';
 
 const PEPPER = 'a'.repeat(40);
 const ID = '9b2f6c1e-1c1c-4c1c-8c1c-1c1c1c1c1c1c';
@@ -107,7 +107,7 @@ describe('missing server secret', () => {
     process.env.CRON_SECRET = 'x'.repeat(16);
     const { vi } = await import('vitest');
     vi.resetModules();
-    const { getPepper } = await import('../src/lib/passcode.js');
+    const { getPepper } = await import('../src/lib/passcode');
     try {
       expect(() => getPepper()).toThrowError(/PASSCODE_PEPPER/);
       try {

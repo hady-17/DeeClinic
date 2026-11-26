@@ -9,8 +9,8 @@ import {
   type ImportMapping,
   type ImportRowResult,
 } from '@deeclinic/shared';
-import { parseCsv } from '../lib/csv.js';
-import { AppError } from '../lib/errors.js';
+import { parseCsv } from '../lib/csv';
+import { AppError } from '../lib/errors';
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 

@@ -1,14 +1,14 @@
 import { packageSaleSchema } from '@deeclinic/shared';
 import { Router } from 'express';
 import { z } from 'zod';
-import { writeAudit } from '../lib/audit.js';
-import { AppError } from '../lib/errors.js';
-import { withIdempotency } from '../lib/idempotency.js';
-import { prepareAmount } from '../lib/money.js';
-import { requireAuth, requirePermission } from '../middleware/auth.js';
-import { getClientPackage, listClientPackages, sellPackage } from '../repositories/client-packages.js';
-import { getClient } from '../repositories/clients.js';
-import { getCurrentRate } from '../repositories/exchange-rates.js';
+import { writeAudit } from '../lib/audit';
+import { AppError } from '../lib/errors';
+import { withIdempotency } from '../lib/idempotency';
+import { prepareAmount } from '../lib/money';
+import { requireAuth, requirePermission } from '../middleware/auth';
+import { getClientPackage, listClientPackages, sellPackage } from '../repositories/client-packages';
+import { getClient } from '../repositories/clients';
+import { getCurrentRate } from '../repositories/exchange-rates';
 
 export const clientPackagesRouter = Router();
 

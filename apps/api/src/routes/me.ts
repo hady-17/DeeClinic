@@ -1,12 +1,12 @@
 import { permissionsFor, setPasscodeSchema, type Me, type PasscodeStatus } from '@deeclinic/shared';
 import { Router } from 'express';
-import { writeAudit } from '../lib/audit.js';
-import { AppError } from '../lib/errors.js';
-import { getPepper, hashPasscode } from '../lib/passcode.js';
-import { checkLimit } from '../lib/rate-limit.js';
-import { createAuthClient } from '../lib/supabase.js';
-import { requireAuth, requirePermission } from '../middleware/auth.js';
-import { getPasscode, savePasscode } from '../repositories/passcodes.js';
+import { writeAudit } from '../lib/audit';
+import { AppError } from '../lib/errors';
+import { getPepper, hashPasscode } from '../lib/passcode';
+import { checkLimit } from '../lib/rate-limit';
+import { createAuthClient } from '../lib/supabase';
+import { requireAuth, requirePermission } from '../middleware/auth';
+import { getPasscode, savePasscode } from '../repositories/passcodes';
 
 export const meRouter = Router();
 

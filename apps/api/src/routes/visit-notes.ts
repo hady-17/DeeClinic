@@ -1,11 +1,11 @@
 import { visitNoteCreateSchema, visitNoteUpdateSchema } from '@deeclinic/shared';
 import { Router } from 'express';
 import { z } from 'zod';
-import { writeAudit } from '../lib/audit.js';
-import { AppError } from '../lib/errors.js';
-import { requireAuth, requirePermission } from '../middleware/auth.js';
-import { getAppointment } from '../repositories/appointments.js';
-import { createNote, getNote, listNotes, updateNote } from '../repositories/visit-notes.js';
+import { writeAudit } from '../lib/audit';
+import { AppError } from '../lib/errors';
+import { requireAuth, requirePermission } from '../middleware/auth';
+import { getAppointment } from '../repositories/appointments';
+import { createNote, getNote, listNotes, updateNote } from '../repositories/visit-notes';
 
 export const visitNotesRouter = Router();
 

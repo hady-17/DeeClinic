@@ -8,9 +8,11 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "preview": "node design-preview/start.cjs"
+    "preview": "node design-preview/start.cjs",
+    "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {
+    "@deeclinic/api": "*",
     "@deeclinic/shared": "*",
     "@hookform/resolvers": "^7.0.6",
     "@supabase/ssr": "^0.12.7",

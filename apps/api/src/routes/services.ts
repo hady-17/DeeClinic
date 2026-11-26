@@ -1,15 +1,15 @@
 import { serviceInputSchema, serviceUpdateSchema } from '@deeclinic/shared';
 import { Router } from 'express';
 import { z } from 'zod';
-import { writeAudit } from '../lib/audit.js';
-import { AppError } from '../lib/errors.js';
-import { requireAuth, requirePermission } from '../middleware/auth.js';
+import { writeAudit } from '../lib/audit';
+import { AppError } from '../lib/errors';
+import { requireAuth, requirePermission } from '../middleware/auth';
 import {
   createService,
   getService,
   listServices,
   updateService,
-} from '../repositories/services.js';
+} from '../repositories/services';
 
 export const servicesRouter = Router();
 

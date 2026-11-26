@@ -11,9 +11,9 @@ import {
 } from '@deeclinic/shared';
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
-import { createApp } from '../src/app.js';
-import { mapMoneyError, prepareAmount, sumMoney } from '../src/lib/money.js';
-import { toPackage } from '../src/repositories/client-packages.js';
+import { createApp } from '../src/app';
+import { mapMoneyError, prepareAmount, sumMoney } from '../src/lib/money';
+import { toPackage } from '../src/repositories/client-packages';
 
 const ID = '9b2f6c1e-1c1c-4c1c-8c1c-1c1c1c1c1c1c';
 

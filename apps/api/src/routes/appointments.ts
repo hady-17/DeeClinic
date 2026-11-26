@@ -7,10 +7,10 @@ import {
 } from '@deeclinic/shared';
 import { Router } from 'express';
 import { z } from 'zod';
-import { writeAudit } from '../lib/audit.js';
-import { AppError } from '../lib/errors.js';
-import { withIdempotency } from '../lib/idempotency.js';
-import { requireAuth, requirePermission } from '../middleware/auth.js';
+import { writeAudit } from '../lib/audit';
+import { AppError } from '../lib/errors';
+import { withIdempotency } from '../lib/idempotency';
+import { requireAuth, requirePermission } from '../middleware/auth';
 import {
   completeAppointment,
   getAppointment,
@@ -19,11 +19,11 @@ import {
   markNoShow,
   patchAppointment,
   setStatus,
-} from '../repositories/appointments.js';
-import { getClientPackage } from '../repositories/client-packages.js';
-import { getClient } from '../repositories/clients.js';
-import { getClinicSettings } from '../repositories/clinic-settings.js';
-import { getService } from '../repositories/services.js';
+} from '../repositories/appointments';
+import { getClientPackage } from '../repositories/client-packages';
+import { getClient } from '../repositories/clients';
+import { getClinicSettings } from '../repositories/clinic-settings';
+import { getService } from '../repositories/services';
 
 export const appointmentsRouter = Router();
 

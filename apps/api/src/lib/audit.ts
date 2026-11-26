@@ -1,5 +1,5 @@
-import { logger } from './logger.js';
-import { getSupabase } from './supabase.js';
+import { logger } from './logger';
+import { getSupabase } from './supabase';
 
 interface AuditEntry {
   /** null for events with no signed-in user, such as a failed login */

@@ -7,14 +7,14 @@ import {
 } from '@deeclinic/shared';
 import { Router } from 'express';
 import { z } from 'zod';
-import { getEnv } from '../config/env.js';
-import { primaryOrigin } from '../config/origins.js';
-import { writeAudit } from '../lib/audit.js';
-import { AppError } from '../lib/errors.js';
-import { logger } from '../lib/logger.js';
-import { rateLimit } from '../lib/rate-limit.js';
-import { getSupabase } from '../lib/supabase.js';
-import { requireAuth, requirePermission } from '../middleware/auth.js';
+import { getEnv } from '../config/env';
+import { primaryOrigin } from '../config/origins';
+import { writeAudit } from '../lib/audit';
+import { AppError } from '../lib/errors';
+import { logger } from '../lib/logger';
+import { rateLimit } from '../lib/rate-limit';
+import { getSupabase } from '../lib/supabase';
+import { requireAuth, requirePermission } from '../middleware/auth';
 
 export const usersRouter = Router();
 

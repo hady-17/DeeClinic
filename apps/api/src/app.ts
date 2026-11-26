@@ -3,11 +3,11 @@ import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
 import { pinoHttp } from 'pino-http';
-import { parseOrigins } from './config/origins.js';
-import { logger } from './lib/logger.js';
-import { rateLimit } from './lib/rate-limit.js';
-import { errorHandler, notFound } from './middleware/error-handler.js';
-import { apiRouter } from './routes/index.js';
+import { parseOrigins } from './config/origins';
+import { logger } from './lib/logger';
+import { rateLimit } from './lib/rate-limit';
+import { errorHandler, notFound } from './middleware/error-handler';
+import { apiRouter } from './routes/index';
 
 export function createApp() {
   const app = express();

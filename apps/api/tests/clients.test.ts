@@ -1,7 +1,7 @@
 import { clientInputSchema, clientUpdateSchema, normalizePhone } from '@deeclinic/shared';
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
-import { createApp } from '../src/app.js';
+import { createApp } from '../src/app';
 
 const valid = {
   fullName: 'Rana Haddad',

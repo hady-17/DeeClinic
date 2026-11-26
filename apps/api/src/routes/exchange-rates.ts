@@ -1,9 +1,9 @@
 import { LARGE_RATE_CHANGE, exchangeRateInputSchema, type ExchangeRates } from '@deeclinic/shared';
 import { Router } from 'express';
-import { writeAudit } from '../lib/audit.js';
-import { AppError } from '../lib/errors.js';
-import { requireAuth, requirePermission } from '../middleware/auth.js';
-import { getCurrentRate, insertRate, listRates } from '../repositories/exchange-rates.js';
+import { writeAudit } from '../lib/audit';
+import { AppError } from '../lib/errors';
+import { requireAuth, requirePermission } from '../middleware/auth';
+import { getCurrentRate, insertRate, listRates } from '../repositories/exchange-rates';
 
 export const exchangeRatesRouter = Router();
 

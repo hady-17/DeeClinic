@@ -1,7 +1,7 @@
 import type { Appointment, AppointmentStatus, ClientHistoryEntry } from '@deeclinic/shared';
-import { AppError } from '../lib/errors.js';
-import { getSupabase } from '../lib/supabase.js';
-import { NOTE_COLUMNS, toNote, type NoteRow } from './visit-notes.js';
+import { AppError } from '../lib/errors';
+import { getSupabase } from '../lib/supabase';
+import { NOTE_COLUMNS, toNote, type NoteRow } from './visit-notes';
 
 const COLUMNS =
   'id, client_id, service_id, client_package_id, start_at, end_at, status, price_usd, notes, created_at, updated_at, clients(full_name, phone_e164), services(name)';

@@ -28,7 +28,9 @@ export function describeError(err: unknown, fallback: string): string {
 }
 
 async function request<T>(path: string, init: RequestInit, token?: string): Promise<T> {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/v1${path}`, {
+  // Empty (the normal case once deployed) means the API is served from this same address.
+  // In local development it points at the separate API server, http://localhost:4000.
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ''}/api/v1${path}`, {
     ...init,
     headers: {
       'Content-Type': 'application/json',

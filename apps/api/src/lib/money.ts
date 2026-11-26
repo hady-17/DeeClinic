@@ -1,6 +1,6 @@
 import type { Currency } from '@deeclinic/shared';
 import Decimal from 'decimal.js';
-import { AppError } from './errors.js';
+import { AppError } from './errors';
 
 export interface PreparedAmount {
   currency: Currency;

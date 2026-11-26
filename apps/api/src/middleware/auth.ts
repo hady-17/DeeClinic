@@ -1,7 +1,7 @@
 import { can, type Permission, type Role } from '@deeclinic/shared';
 import type { RequestHandler } from 'express';
-import { AppError } from '../lib/errors.js';
-import { getSupabase } from '../lib/supabase.js';
+import { AppError } from '../lib/errors';
+import { getSupabase } from '../lib/supabase';
 
 export interface AuthUser {
   id: string;

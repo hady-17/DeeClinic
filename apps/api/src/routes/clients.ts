@@ -1,11 +1,11 @@
 import { clientInputSchema, clientUpdateSchema } from '@deeclinic/shared';
 import { Router } from 'express';
 import { z } from 'zod';
-import { writeAudit } from '../lib/audit.js';
-import { AppError } from '../lib/errors.js';
-import { requireAuth, requirePermission } from '../middleware/auth.js';
-import { listClientHistory } from '../repositories/appointments.js';
-import { createClient, getClient, listClients, updateClient } from '../repositories/clients.js';
+import { writeAudit } from '../lib/audit';
+import { AppError } from '../lib/errors';
+import { requireAuth, requirePermission } from '../middleware/auth';
+import { listClientHistory } from '../repositories/appointments';
+import { createClient, getClient, listClients, updateClient } from '../repositories/clients';
 
 export const clientsRouter = Router();
 

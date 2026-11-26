@@ -1,6 +1,6 @@
 import type { ClientPackage, Currency, PackageStatus, PaymentMethod } from '@deeclinic/shared';
-import { mapMoneyError, sumMoney } from '../lib/money.js';
-import { getSupabase } from '../lib/supabase.js';
+import { mapMoneyError, sumMoney } from '../lib/money';
+import { getSupabase } from '../lib/supabase';
 
 const COLUMNS = `id, client_id, template_id, service_id, sessions_total, price_usd, purchased_at, expires_at, status,
   package_templates(name), services(name), package_usages(id), appointments(status), payments(amount_usd, voided_at)`;

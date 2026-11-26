@@ -1,14 +1,14 @@
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
-import { createApp } from '../src/app.js';
-import { parseCsv } from '../src/lib/csv.js';
+import { createApp } from '../src/app';
+import { parseCsv } from '../src/lib/csv';
 import {
   analyzeCsv,
   applyDefaultCountry,
   countRows,
   detectMapping,
   normalizeSource,
-} from '../src/services/client-import.js';
+} from '../src/services/client-import';
 
 describe('parseCsv', () => {
   it('parses quotes, escaped quotes, commas and newlines inside fields', () => {

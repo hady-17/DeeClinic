@@ -1,4 +1,4 @@
-import { getSupabase } from '../lib/supabase.js';
+import { getSupabase } from '../lib/supabase';
 
 export async function getPasscode(userId: string): Promise<{ hash: string; updatedAt: string } | null> {
   const { data, error } = await getSupabase()

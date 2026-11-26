@@ -1,7 +1,7 @@
 import { clinicSettingsInputSchema } from '@deeclinic/shared';
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
-import { createApp } from '../src/app.js';
+import { createApp } from '../src/app';
 
 const valid = {
   name: 'Dee Clinic',

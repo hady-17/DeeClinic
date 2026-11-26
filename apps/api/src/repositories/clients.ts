@@ -1,6 +1,6 @@
 import type { Client, ClientInput, ClientPage, ClientUpdate } from '@deeclinic/shared';
-import { AppError } from '../lib/errors.js';
-import { getSupabase } from '../lib/supabase.js';
+import { AppError } from '../lib/errors';
+import { getSupabase } from '../lib/supabase';
 
 const COLUMNS =
   'id, full_name, phone_e164, instagram_handle, email, source, whatsapp_consent_at, whatsapp_opt_out_at, notes, created_at, updated_at';

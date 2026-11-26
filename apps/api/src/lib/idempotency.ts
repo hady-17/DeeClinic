@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import { getSupabase } from './supabase.js';
+import { getSupabase } from './supabase';
 
 const TTL_MS = 24 * 3600 * 1000;
 

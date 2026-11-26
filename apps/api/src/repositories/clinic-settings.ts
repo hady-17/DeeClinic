@@ -1,5 +1,5 @@
 import type { ClinicSettings, ClinicSettingsInput } from '@deeclinic/shared';
-import { getSupabase } from '../lib/supabase.js';
+import { getSupabase } from '../lib/supabase';
 
 interface Row {
   name: string;

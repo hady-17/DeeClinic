@@ -12,11 +12,25 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next({ request });
   }
 
+  // Without these the sign-in check cannot run at all. Say which setting is missing instead of
+  // failing with a bare "Internal Server Error". They are read when the site is built, so after
+  // adding them in Vercel the site must be redeployed.
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!supabaseUrl || !supabaseKey) {
+    const missing = [!supabaseUrl && 'NEXT_PUBLIC_SUPABASE_URL', !supabaseKey && 'NEXT_PUBLIC_SUPABASE_ANON_KEY'].filter(Boolean);
+    return new NextResponse(
+      `DeeClinic is not set up yet: ${missing.join(' and ')} ${missing.length > 1 ? 'are' : 'is'} missing.\n\n` +
+        `Add ${missing.length > 1 ? 'them' : 'it'} in Vercel (Project > Settings > Environment Variables), then redeploy.`,
+      { status: 500, headers: { 'content-type': 'text/plain; charset=utf-8' } },
+    );
+  }
+
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    supabaseUrl,
+    supabaseKey,
     {
       cookies: {
         getAll: () => request.cookies.getAll(),
